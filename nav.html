@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Navbar</title>
+  <style>
+    body { margin: 0; font-family: Arial; }
+
+    nav {
+      background: #333;
+      color: white;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-links li { position: relative; }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 5px 10px;
+      display: block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 30px;
+      background: #444;
+    }
+
+    .dropdown-content a {
+      padding: 5px 10px;
+    }
+
+    .nav-links li:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Mobile */
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Logo</div>
+  <div class="menu-toggle" id="toggle">&#9776;</div>
+  <ul class="nav-links" id="nav">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li>
+      <a href="#">Services ▾</a>
+      <div class="dropdown-content">
+        <a href="#">Web</a>
+        <a href="#">Design</a>
+      </div>
+    </li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<script>
+  const toggle = document.getElementById('toggle');
+  const nav = document.getElementById('nav');
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('active');
+  });
+</script>
+
+</body>
+</html>

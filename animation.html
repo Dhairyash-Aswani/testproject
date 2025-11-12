@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animations & Transitions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: wheat;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      background-color: lightblue;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: blue;
+      transform: scale(1.1);
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      background-color: pink;
+      margin-left: 20px;
+      animation: bounce 1s infinite alternate;
+      border-radius: 10px;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50px); }
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <button class="btn">Hover Me</button>
+  <div class="box"></div>
+</div>
+
+</body>
+</html>
